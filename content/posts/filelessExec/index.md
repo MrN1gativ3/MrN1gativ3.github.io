@@ -4,7 +4,7 @@ date: 2024-09-26
 draft: false
 description: "Linux Fileless Execution"
 intro: "Linux Fileless Execution"
-tags: ["Linux", "Fileless Malware", "Fileless Exectuion", "Linux Internals"]
+tags: ["Linux", "Fileless Malware", "Fileless Execution", "Linux Internals"]
 image: "cover.svg"
 animcard: "reversing"
 animcardtitle: "Heap Overflow Dispatch"
@@ -193,13 +193,13 @@ This is what makes the orphan pattern more sophisticated it separates the act of
 
 ## What This Research Changed For Me
 
-What I thought would be a simple topic turned out to be much more than that. I initially assumed fileless execution was just about running code without writing a file to disk, but I quickly realized there's a lot more happening behind the scenes. One thing that really stood out to me was how attackers can abuse legitimate Linux features instead of relying on exploits. It also made me realize that "fileless" doesn't mean "invisible" it just changes where defenders need to look. If techniques like memory-only execution are combined with other advanced capabilities, the overall attack becomes much harder to analyze and detect.
+Honestly, I started this thinking it'd be a weekend thing — read a few man pages, write some code, ship a post. Months later I'm knee-deep in kernel source trying to understand why a process with no path on disk can just... run.
+The answer turned out to be simpler than I expected: the kernel doesn't care about files, it cares about inodes. memfd_create gives you one with no dentry attached, execveat runs it by fd, and nothing ever touches the filesystem. Two syscalls. That's the whole trick.
 
-More than anything, this research changed the way I look at Linux. Instead of seeing files, processes, and memory as separate pieces, I now understand how closely they're connected. It also reminded me that to truly understand modern Linux malware, you first need to understand how Linux itself works.
+What actually surprised me was how visible it is once you know where to look. The /proc entries don't lie — RssShmem through the roof, RssFile near zero, memfd: sitting right there in Name. It's not stealthy in the forensics sense, it just sidesteps every tool that's looking at the wrong layer.
 
-And i hope after reading this blog you also got to know something interesting. I am also thinking of creating a second part of this blog where i will be taking you through some live malware samples and show you how they use this technique to stay stealthy and also how we can use ebpf to detect fileless execution the second blog will be mostly focused on analysis and detection. I’m not so sure when i am going publish the second part but hopefully i don't take much time as i took for this one.
-
-If you want to play around with the demo's you can check out my github or download it form here [Demo Binary](https://github.com/MrN1gativ3/FilelessExecution-Demo)
+Part 2 will cover catching this live — eBPF at the execveat boundary, before the inode's gone. No ETA but the research is already done, just needs writing up.
+Code's on [GitHub](https://github.com/MrN1gativ3/FilelessExecution-Demo) if you want to run it yourself
 ### References
 
 [https://man7.org/linux/man-pages/man2/memfd_create.2.html](https://man7.org/linux/man-pages/man2/memfd_create.2.html)
