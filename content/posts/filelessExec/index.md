@@ -193,12 +193,12 @@ This is what makes the orphan pattern more sophisticated it separates the act of
 
 ## What This Research Changed For Me
 
-Honestly, I started this thinking it'd be a weekend thing — read a few man pages, write some code, ship a post. Months later I'm knee-deep in kernel source trying to understand why a process with no path on disk can just... run.
+Honestly, I started this thinking it'd be a weekend thing read a few man pages, write some code, ship a post. Months later I'm knee-deep in kernel source trying to understand why a process with no path on disk can just... run.
 The answer turned out to be simpler than I expected: the kernel doesn't care about files, it cares about inodes. memfd_create gives you one with no dentry attached, execveat runs it by fd, and nothing ever touches the filesystem. Two syscalls. That's the whole trick.
 
-What actually surprised me was how visible it is once you know where to look. The /proc entries don't lie — RssShmem through the roof, RssFile near zero, memfd: sitting right there in Name. It's not stealthy in the forensics sense, it just sidesteps every tool that's looking at the wrong layer.
+What actually surprised me was how visible it is once you know where to look. The /proc entries don't lie RssShmem through the roof, RssFile near zero, memfd: sitting right there in Name. It's not stealthy in the forensics sense, it just sidesteps every tool that's looking at the wrong layer.
 
-Part 2 will cover catching this live — eBPF at the execveat boundary, before the inode's gone. No ETA but the research is already done, just needs writing up.
+Part 2 will cover catching this live eBPF at the execveat boundary, before the inode's gone. No ETA but the research is already done, just needs writing up.
 Code's on [GitHub](https://github.com/MrN1gativ3/FilelessExecution-Demo) if you want to run it yourself
 ### References
 
