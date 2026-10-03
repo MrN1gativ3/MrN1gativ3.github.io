@@ -1,3 +1,50 @@
+/* Self-hosted IBM Plex Mono (latin subset) so the terminal chrome renders
+   identically on every visitor's machine instead of falling back to
+   whatever monospace font their OS happens to ship. */
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-latin-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-latin-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-latin-600.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-latin-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+
 :root {
   --radius: 16px;
   --theme: #f5f5f5;
@@ -15,6 +62,9 @@
   --code-muted: #6b7280;
   --code-toolbar: #eef2f7;
   --shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+  --h2-color: #1157a8;
+  --h3-color: #845400;
+  --h4-color: #146c43;
 }
 
 html[data-theme="dark"] {
@@ -33,6 +83,9 @@ html[data-theme="dark"] {
   --code-muted: #8b949e;
   --code-toolbar: #252b31;
   --shadow: 0 16px 34px rgba(0, 0, 0, 0.28);
+  --h2-color: #7cc6ff;
+  --h3-color: #f0c674;
+  --h4-color: #8fcf9f;
 }
 
 *,
@@ -72,6 +125,7 @@ a {
 img {
   display: block;
   max-width: 100%;
+  height: auto;
 }
 
 svg {
@@ -82,7 +136,7 @@ code,
 pre,
 kbd,
 samp {
-  font-family: "Cascadia Code", "IBM Plex Mono", Consolas, monospace;
+  font-family: "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
 }
 
 .header {
@@ -108,6 +162,23 @@ samp {
   font-size: 1.1rem;
   font-weight: 700;
   letter-spacing: -0.01em;
+}
+
+.logo-img {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #000;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.logo a:hover .logo-img,
+.logo a:focus-visible .logo-img {
+  border-color: var(--signal);
+  transform: translateY(-1px);
 }
 
 .logo-switches {
@@ -350,7 +421,7 @@ html[data-theme="dark"] #moon {
   align-items: center;
   gap: 0.45rem;
   color: var(--secondary);
-  font: 600 0.77rem/1.2 "Cascadia Code", "IBM Plex Mono", Consolas, monospace;
+  font: 600 0.77rem/1.2 "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -369,10 +440,6 @@ html[data-theme="dark"] #moon {
 
 .trace-dot:nth-child(3) {
   animation: traceBlink 2.2s ease-in-out 0.75s infinite;
-}
-
-.trace-title {
-  margin-left: 0.35rem;
 }
 
 .trace-map {
@@ -404,7 +471,7 @@ html[data-theme="dark"] #moon {
   border-radius: 12px;
   background: color-mix(in srgb, var(--entry) 78%, transparent);
   color: var(--secondary);
-  font: 500 0.78rem/1.2 "Cascadia Code", "IBM Plex Mono", Consolas, monospace;
+  font: 500 0.78rem/1.2 "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
   transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
 
@@ -430,30 +497,13 @@ html[data-theme="dark"] #moon {
   transform: translateY(-1px);
 }
 
-.trace-seeker {
-  position: absolute;
-  z-index: 0;
-  top: 10px;
-  bottom: 10px;
-  width: 70px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--signal) 32%, transparent), transparent);
-  filter: blur(1px);
-  pointer-events: none;
-  animation: traceSeek 5.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-
 .trace-readout {
   display: flex;
   align-items: baseline;
   gap: 0.55rem;
   margin-top: 0.1rem;
   color: var(--secondary);
-  font: 500 0.94rem/1.5 "Cascadia Code", "IBM Plex Mono", Consolas, monospace;
-}
-
-.trace-prompt {
-  color: var(--signal);
+  font: 500 0.94rem/1.5 "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
 }
 
 .trace-command {
@@ -473,14 +523,6 @@ html[data-theme="dark"] #moon {
   animation: traceCursor 1s step-end infinite;
 }
 
-.trace-bytes {
-  display: grid;
-  grid-template-columns: repeat(16, minmax(0, 1fr));
-  gap: 0.38rem;
-  margin-top: 0.8rem;
-  margin-bottom: 0.05rem;
-}
-
 .trace-byte {
   padding: 0.18rem 0.28rem;
   border: 1px solid color-mix(in srgb, var(--border) 84%, transparent);
@@ -488,7 +530,7 @@ html[data-theme="dark"] #moon {
   background: color-mix(in srgb, var(--entry) 70%, transparent);
   color: var(--secondary);
   text-align: center;
-  font: 500 0.73rem/1 "Cascadia Code", "IBM Plex Mono", Consolas, monospace;
+  font: 500 0.73rem/1 "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
   transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
 }
 
@@ -505,7 +547,7 @@ html[data-theme="dark"] #moon {
   gap: 0.55rem;
   margin-top: 0.75rem;
   color: var(--secondary);
-  font: 500 0.8rem/1.3 "Cascadia Code", "IBM Plex Mono", Consolas, monospace;
+  font: 500 0.8rem/1.3 "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
 }
 
 .trace-chip {
@@ -522,58 +564,6 @@ html[data-theme="dark"] #moon {
   font-weight: 600;
 }
 
-.home-labdeck {
-  --pixel-accent: var(--signal);
-  position: relative;
-  margin-top: 1rem;
-  padding: 1rem;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--entry) 90%, transparent), color-mix(in srgb, var(--theme) 97%, transparent)),
-    linear-gradient(90deg, color-mix(in srgb, var(--pixel-accent) 4%, transparent) 1px, transparent 1px),
-    linear-gradient(180deg, color-mix(in srgb, var(--pixel-accent) 4%, transparent) 1px, transparent 1px),
-    radial-gradient(circle at top right, color-mix(in srgb, var(--signal) 12%, transparent), transparent 44%);
-  background-size: auto, 8px 8px, 8px 8px, auto;
-  box-shadow: 4px 4px 0 color-mix(in srgb, var(--pixel-accent) 10%, transparent);
-}
-
-.home-labdeck::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--signal) 8%, transparent) 50%, transparent 100%);
-  opacity: 0.55;
-  transform: translateX(-100%);
-  animation: traceSweep 10s linear infinite;
-  pointer-events: none;
-}
-
-.home-labdeck-bar,
-.home-labpanel {
-  position: relative;
-  z-index: 1;
-}
-
-.home-labdeck-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.85rem;
-  margin-bottom: 0.95rem;
-}
-
-.home-labdeck-label {
-  margin: 0;
-  color: var(--secondary);
-  font: 700 0.75rem/1.2 "Cascadia Code", "IBM Plex Mono", Consolas, monospace;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.home-labdeck-tabs,
 .playlab-actions,
 .playlab-choice-row,
 .playlab-progress {
@@ -582,7 +572,6 @@ html[data-theme="dark"] #moon {
   gap: 0.5rem;
 }
 
-.home-lab-tab,
 .playlab-reset,
 .playlab-action,
 .heap-slot,
@@ -594,7 +583,6 @@ html[data-theme="dark"] #moon {
   font: inherit;
 }
 
-.home-lab-tab,
 .playlab-reset,
 .playlab-action {
   display: inline-flex;
@@ -605,31 +593,19 @@ html[data-theme="dark"] #moon {
   transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease, transform 160ms ease;
 }
 
-.home-lab-tab,
 .playlab-reset {
   padding: 0.42rem 0.78rem;
   color: var(--secondary);
-  font: 600 0.76rem/1 "Cascadia Code", "IBM Plex Mono", Consolas, monospace;
+  font: 600 0.76rem/1 "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
-.home-lab-tab:hover,
-.home-lab-tab:focus-visible,
-.home-lab-tab.is-active,
 .playlab-reset:hover,
 .playlab-reset:focus-visible {
   border-color: var(--secondary);
   color: var(--primary);
   background: color-mix(in srgb, var(--entry) 95%, transparent);
-}
-
-.home-labpanel {
-  display: none;
-}
-
-.home-labpanel.is-active {
-  display: block;
 }
 
 .playlab {
@@ -683,7 +659,7 @@ html[data-theme="dark"] #moon {
 .playlab-label {
   margin: 0;
   color: var(--playlab-accent);
-  font: 700 0.74rem/1.2 "Cascadia Code", "IBM Plex Mono", Consolas, monospace;
+  font: 700 0.74rem/1.2 "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -707,7 +683,7 @@ html[data-theme="dark"] #moon {
 .playlab-guide-title,
 .playlab-hint-step,
 .playlab-hint-title {
-  font-family: "Cascadia Code", "IBM Plex Mono", Consolas, monospace;
+  font-family: "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
 }
 
 .playlab-guide-title {
@@ -717,25 +693,6 @@ html[data-theme="dark"] #moon {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-}
-
-.playlab-guide-steps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.48rem;
-}
-
-.playlab-guide-step {
-  display: inline-flex;
-  align-items: center;
-  min-height: 34px;
-  padding: 0.42rem 0.58rem;
-  border: 1px solid color-mix(in srgb, var(--playlab-accent) 14%, var(--border) 86%);
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--entry) 80%, transparent);
-  color: var(--secondary);
-  font-size: 0.77rem;
-  line-height: 1.35;
 }
 
 .playlab-hint {
@@ -763,13 +720,6 @@ html[data-theme="dark"] #moon {
   font-size: 0.9rem;
 }
 
-.playlab-hint-copy {
-  margin: 0;
-  color: var(--secondary);
-  font-size: 0.82rem;
-  line-height: 1.5;
-}
-
 .playlab-stage {
   display: inline-flex;
   align-items: center;
@@ -779,7 +729,7 @@ html[data-theme="dark"] #moon {
   border-radius: 6px;
   background: color-mix(in srgb, var(--entry) 84%, transparent);
   color: var(--secondary);
-  font: 600 0.73rem/1 "Cascadia Code", "IBM Plex Mono", Consolas, monospace;
+  font: 600 0.73rem/1 "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -834,7 +784,7 @@ html[data-theme="dark"] #moon {
 .playlab-line,
 .playlab-flag code,
 .mal-artifact-badge {
-  font-family: "Cascadia Code", "IBM Plex Mono", Consolas, monospace;
+  font-family: "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
 }
 
 .heap-slot span {
@@ -935,7 +885,7 @@ html[data-theme="dark"] #moon {
   min-height: 36px;
   padding: 0.48rem 0.82rem;
   color: var(--secondary);
-  font: 600 0.76rem/1 "Cascadia Code", "IBM Plex Mono", Consolas, monospace;
+  font: 600 0.76rem/1 "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
 }
 
 .playlab-action:hover,
@@ -981,7 +931,7 @@ html[data-theme="dark"] #moon {
   border-radius: 4px;
   background: color-mix(in srgb, var(--playlab-accent) 18%, var(--entry) 82%);
   color: var(--playlab-accent);
-  font: 700 0.6rem/1 "Cascadia Code", "IBM Plex Mono", Consolas, monospace;
+  font: 700 0.6rem/1 "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -1080,7 +1030,7 @@ html[data-theme="dark"] #moon {
 
 .playlab-flag span {
   color: var(--secondary);
-  font: 700 0.75rem/1 "Cascadia Code", "IBM Plex Mono", Consolas, monospace;
+  font: 700 0.75rem/1 "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -1127,7 +1077,7 @@ html[data-theme="dark"] #moon {
 .playlab-choice-title {
   margin: 0 0 0.52rem;
   color: var(--secondary);
-  font: 700 0.72rem/1.2 "Cascadia Code", "IBM Plex Mono", Consolas, monospace;
+  font: 700 0.72rem/1.2 "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -1201,7 +1151,7 @@ html[data-theme="dark"] #moon {
 .labcard-kicker {
   margin: 0;
   color: var(--lab-accent);
-  font: 700 0.74rem/1.2 "Cascadia Code", "IBM Plex Mono", Consolas, monospace;
+  font: 700 0.74rem/1.2 "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -1226,7 +1176,7 @@ html[data-theme="dark"] #moon {
   border-radius: 6px;
   background: color-mix(in srgb, var(--lab-accent) 10%, var(--entry) 90%);
   color: var(--lab-accent);
-  font: 700 0.73rem/1 "Cascadia Code", "IBM Plex Mono", Consolas, monospace;
+  font: 700 0.73rem/1 "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -1252,7 +1202,7 @@ html[data-theme="dark"] #moon {
   border-radius: 999px;
   background: color-mix(in srgb, var(--entry) 80%, transparent);
   color: var(--secondary);
-  font: 500 0.79rem/1.3 "Cascadia Code", "IBM Plex Mono", Consolas, monospace;
+  font: 500 0.79rem/1.3 "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
 }
 
 .malware-flow,
@@ -1288,7 +1238,7 @@ html[data-theme="dark"] #moon {
   padding: 0.75rem 0.55rem;
   color: var(--secondary);
   text-align: center;
-  font: 600 0.78rem/1.2 "Cascadia Code", "IBM Plex Mono", Consolas, monospace;
+  font: 600 0.78rem/1.2 "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
   text-transform: uppercase;
 }
 
@@ -1313,15 +1263,6 @@ html[data-theme="dark"] #moon {
   background: color-mix(in srgb, var(--lab-accent) 14%, var(--entry) 86%);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lab-accent) 18%, transparent);
   transform: translateY(-1px);
-}
-
-.malware-bars {
-  display: grid;
-  grid-template-columns: repeat(14, minmax(0, 1fr));
-  align-items: end;
-  gap: 0.38rem;
-  min-height: 72px;
-  padding: 0.35rem 0.1rem 0;
 }
 
 .malware-bar {
@@ -1349,7 +1290,7 @@ html[data-theme="dark"] #moon {
   min-height: 74px;
   padding: 0.8rem 0.55rem;
   text-align: center;
-  font-family: "Cascadia Code", "IBM Plex Mono", Consolas, monospace;
+  font-family: "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
 }
 
 .heap-cell strong,
@@ -1369,19 +1310,6 @@ html[data-theme="dark"] #moon {
   font-size: 0.74rem;
 }
 
-.heap-sweep {
-  position: absolute;
-  z-index: 0;
-  top: 8px;
-  bottom: 8px;
-  width: 86px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--lab-accent) 28%, transparent), transparent);
-  filter: blur(1px);
-  pointer-events: none;
-  animation: heapSweep 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-
 .heap-bins {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
@@ -1391,13 +1319,8 @@ html[data-theme="dark"] #moon {
   padding: 0.52rem 0.6rem;
   color: var(--secondary);
   text-align: center;
-  font: 600 0.77rem/1.15 "Cascadia Code", "IBM Plex Mono", Consolas, monospace;
+  font: 600 0.77rem/1.15 "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
   text-transform: uppercase;
-}
-
-.rev-disasm {
-  display: grid;
-  gap: 0.42rem;
 }
 
 .rev-line {
@@ -1408,7 +1331,7 @@ html[data-theme="dark"] #moon {
   min-height: 42px;
   padding: 0.5rem 0.68rem;
   color: var(--secondary);
-  font: 500 0.78rem/1.25 "Cascadia Code", "IBM Plex Mono", Consolas, monospace;
+  font: 500 0.78rem/1.25 "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
 }
 
 .rev-marker {
@@ -1445,7 +1368,7 @@ html[data-theme="dark"] #moon {
 
 .rev-reg em,
 .rev-reg strong {
-  font-family: "Cascadia Code", "IBM Plex Mono", Consolas, monospace;
+  font-family: "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
   font-style: normal;
 }
 
@@ -1467,7 +1390,7 @@ html[data-theme="dark"] #moon {
   padding: 0.72rem 0.55rem;
   color: var(--secondary);
   text-align: center;
-  font: 600 0.76rem/1.2 "Cascadia Code", "IBM Plex Mono", Consolas, monospace;
+  font: 600 0.76rem/1.2 "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
   text-transform: uppercase;
 }
 
@@ -1631,10 +1554,6 @@ html[data-theme="dark"] #moon {
   border-radius: calc(var(--radius) - 2px);
 }
 
-.post-cover-card .labcard {
-  margin: 0;
-}
-
 .toc {
   margin: 1.4rem 0;
   padding: 1rem 1.1rem;
@@ -1751,7 +1670,7 @@ html[data-theme="dark"] #moon {
   border-radius: 6px;
   background: var(--code-toolbar);
   color: var(--code-muted);
-  font: 600 0.74rem/1 "Cascadia Code", "IBM Plex Mono", Consolas, monospace;
+  font: 600 0.74rem/1 "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
   cursor: pointer;
   transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
 }
@@ -2045,26 +1964,6 @@ html[data-theme="dark"] .post-content .highlight .il {
   }
 }
 
-@keyframes traceSeek {
-  0% {
-    left: -72px;
-  }
-
-  100% {
-    left: calc(100% - 12px);
-  }
-}
-
-@keyframes heapSweep {
-  0% {
-    left: -90px;
-  }
-
-  100% {
-    left: calc(100% - 10px);
-  }
-}
-
 @media (max-width: 720px) {
   .header,
   .main,
@@ -2086,7 +1985,6 @@ html[data-theme="dark"] .post-content .highlight .il {
     padding: 1.2rem;
   }
 
-  .home-labdeck-bar,
   .playlab-brief {
     flex-direction: column;
     align-items: flex-start;
@@ -2114,10 +2012,6 @@ html[data-theme="dark"] .post-content .highlight .il {
 }
 
 @media (max-width: 640px) {
-  .home-labdeck {
-    padding: 0.9rem 0.85rem 0.95rem;
-  }
-
   .labcard {
     padding: 1rem 0.95rem 1.05rem;
   }
@@ -2137,14 +2031,12 @@ html[data-theme="dark"] .post-content .highlight .il {
     grid-template-columns: 1fr;
   }
 
-  .home-labdeck-tabs,
   .playlab-actions,
   .playlab-choice-row {
     gap: 0.42rem;
   }
 
   .playlab-action,
-  .home-lab-tab,
   .playlab-reset {
     width: 100%;
     justify-content: center;
@@ -2181,6 +2073,9 @@ html[data-theme="light"] {
   --code-muted: #6b7280;
   --code-toolbar: #eceef1;
   --shadow: none;
+  --h2-color: #1157a8;
+  --h3-color: #845400;
+  --h4-color: #146c43;
 }
 
 html[data-theme="dark"] {
@@ -2199,6 +2094,9 @@ html[data-theme="dark"] {
   --code-muted: #7e848a;
   --code-toolbar: #141719;
   --shadow: none;
+  --h2-color: #7cc6ff;
+  --h3-color: #f0c674;
+  --h4-color: #8fcf9f;
 }
 
 body {
@@ -2266,17 +2164,11 @@ body::before {
   text-transform: uppercase;
 }
 
-.logo a::before {
-  content: "~/ ";
-  color: var(--signal);
-}
-
 #menu {
   gap: 0.7rem;
 }
 
 #menu a,
-.home-lab-tab,
 .playlab-reset,
 .playlab-action,
 .terms-tags li a,
@@ -2341,7 +2233,6 @@ body::before {
 .page-header,
 .archive-year,
 .toc,
-.home-labdeck,
 .labcard,
 .playlab-console,
 .playlab-choice-group,
@@ -2359,7 +2250,6 @@ body::before {
   box-shadow: none !important;
 }
 
-.home-labdeck::before,
 .labcard::before,
 .home-trace::before {
   display: none !important;
@@ -2476,7 +2366,6 @@ body::before {
 .post-meta,
 .breadcrumbs,
 .archive-meta,
-.home-labdeck-label,
 .playlab-label,
 .labcard-kicker,
 .playlab-choice-title,
@@ -2499,24 +2388,6 @@ body::before {
   color: var(--secondary);
 }
 
-.home-labdeck {
-  margin-top: 1rem;
-  padding: 0.9rem;
-}
-
-.home-labdeck-bar {
-  margin-bottom: 0.8rem;
-  padding-bottom: 0.65rem;
-  border-bottom: 1px solid var(--border);
-}
-
-.home-labdeck-label {
-  color: var(--signal);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-}
-
-.home-lab-tab,
 .playlab-reset,
 .playlab-action,
 .terms-tags li a,
@@ -2532,9 +2403,6 @@ body::before {
   box-shadow: none;
 }
 
-.home-lab-tab:hover,
-.home-lab-tab:focus-visible,
-.home-lab-tab.is-active,
 .playlab-reset:hover,
 .playlab-reset:focus-visible,
 .playlab-action:hover,
@@ -2570,7 +2438,6 @@ body::before {
 .playlab-progress,
 .playlab-actions,
 .playlab-choice-row,
-.home-labdeck-tabs,
 .labcard-meta,
 .terms-tags,
 .post-tags,
@@ -2675,9 +2542,21 @@ body::before {
   text-transform: lowercase;
 }
 
-.social-icons svg,
 .social-label {
   display: none;
+}
+
+.social-icons .social-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--signal);
+}
+
+.social-icons a:hover .social-icon,
+.social-icons a:focus-visible .social-icon {
+  color: inherit;
 }
 
 .terms-tags li a,
@@ -2721,15 +2600,15 @@ body::before {
 }
 
 .post-content h2 {
-  color: #7cc6ff;
+  color: var(--h2-color);
 }
 
 .post-content h3 {
-  color: #f0c674;
+  color: var(--h3-color);
 }
 
 .post-content h4 {
-  color: #8fcf9f;
+  color: var(--h4-color);
 }
 
 .post-content h2 strong,
@@ -2836,113 +2715,6 @@ body::before {
 
   .home .first-entry {
     padding: 0.9rem;
-  }
-}
-
-.lab-toggle-shell {
-  margin-top: 1rem;
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  background: var(--entry);
-}
-
-.lab-toggle-shell[open] {
-  border-color: var(--signal);
-}
-
-.lab-toggle-summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.9rem;
-  padding: 0.75rem 0.85rem;
-  list-style: none;
-  cursor: pointer;
-}
-
-.lab-toggle-summary::-webkit-details-marker {
-  display: none;
-}
-
-.lab-toggle-summary::before {
-  content: "[+]";
-  flex: 0 0 auto;
-  color: var(--tertiary);
-  font: 400 0.74rem/1 "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
-  letter-spacing: 0.08em;
-}
-
-.lab-toggle-shell[open] .lab-toggle-summary::before {
-  content: "[-]";
-}
-
-.lab-toggle-shell[open] .lab-toggle-summary {
-  border-bottom: 1px solid var(--border);
-}
-
-.lab-toggle-summary:hover,
-.lab-toggle-summary:focus-visible {
-  color: var(--accent);
-}
-
-.lab-toggle-label,
-.lab-toggle-copy {
-  font-family: "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.lab-toggle-label {
-  flex: 1 1 auto;
-  min-width: 0;
-  color: var(--signal);
-  font-size: 0.72rem;
-}
-
-.lab-toggle-copy {
-  flex: 0 0 auto;
-  color: var(--secondary);
-  font-size: 0.72rem;
-  text-align: right;
-}
-
-.lab-toggle-open {
-  display: none;
-}
-
-.lab-toggle-shell[open] .lab-toggle-open {
-  display: inline;
-}
-
-.lab-toggle-shell[open] .lab-toggle-closed {
-  display: none;
-}
-
-.lab-toggle-panel {
-  padding: 0.85rem;
-}
-
-.lab-toggle-panel .home-labdeck,
-.lab-toggle-panel .post-cover {
-  margin-top: 0;
-}
-
-.lab-toggle-panel .labcard {
-  margin: 0;
-}
-
-.post-lab-shell {
-  margin-top: 1.35rem;
-}
-
-@media (max-width: 720px) {
-  .lab-toggle-summary {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .lab-toggle-copy {
-    text-align: left;
   }
 }
 
@@ -3260,4 +3032,255 @@ body::before {
     grid-template-columns: 1fr;
     gap: 0.2rem;
   }
+}
+
+/* 404 — terminal not-found panel */
+.notfound-code {
+  margin: 0 0 0.35rem;
+  color: var(--signal);
+  font: 600 0.72rem/1.3 "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.terminal {
+  margin: 1.6rem 0 1.5rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--code-bg);
+  box-shadow: var(--shadow);
+}
+
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.7rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--code-toolbar);
+}
+
+.terminal-dot {
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--secondary) 30%, transparent);
+}
+
+.terminal-dot:first-child {
+  border-color: color-mix(in srgb, #ef4444 60%, var(--border));
+  background: color-mix(in srgb, #ef4444 55%, transparent);
+}
+
+.terminal-title {
+  margin-left: 0.5rem;
+  color: var(--tertiary);
+  font: 400 0.7rem/1 "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
+  letter-spacing: 0.06em;
+}
+
+.terminal-body {
+  margin: 0;
+  padding: 1rem 0.95rem 1.1rem;
+  overflow-x: auto;
+  color: var(--content);
+  font: 400 0.86rem/1.85 "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
+  white-space: pre;
+}
+
+.term-prompt {
+  color: var(--signal);
+  font-weight: 600;
+}
+
+.term-path {
+  color: var(--h2-color);
+}
+
+.term-err {
+  color: #ef4444;
+}
+
+.term-cursor {
+  display: inline-block;
+  width: 0.58em;
+  height: 1.05em;
+  margin-left: 0.1em;
+  vertical-align: text-bottom;
+  background: var(--accent);
+  animation: traceBlink 1.1s steps(1, end) infinite;
+}
+
+.notfound-links {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notfound-links li {
+  margin: 0.35rem 0;
+  color: var(--secondary);
+  font: 400 0.86rem/1.7 "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
+}
+
+.notfound-links a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.notfound-links a:hover,
+.notfound-links a:focus-visible {
+  color: var(--signal);
+}
+
+.notfound-key {
+  color: var(--h2-color);
+}
+
+@media (max-width: 640px) {
+  .terminal-body {
+    font-size: 0.76rem;
+    padding: 0.85rem 0.7rem 0.95rem;
+  }
+}
+
+/* ------------------------------------------------------------------------
+   Reading comfort
+   ------------------------------------------------------------------------ */
+
+/* Permalink marker that only surfaces when the heading is hovered or focused. */
+.post-content h2 .heading-anchor,
+.post-content h3 .heading-anchor,
+.post-content h4 .heading-anchor,
+.post-content h5 .heading-anchor,
+.post-content h6 .heading-anchor {
+  margin-left: 0.4rem;
+  color: var(--tertiary);
+  font-family: "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 0.68em;
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 140ms ease, color 140ms ease;
+}
+
+.post-content h2:hover .heading-anchor,
+.post-content h3:hover .heading-anchor,
+.post-content h4:hover .heading-anchor,
+.post-content h5:hover .heading-anchor,
+.post-content h6:hover .heading-anchor,
+.post-content .heading-anchor:focus-visible {
+  opacity: 1;
+}
+
+.post-content .heading-anchor:hover,
+.post-content .heading-anchor:focus-visible {
+  color: var(--h2-color);
+}
+
+/* Post count next to a homepage tag — one <sup>, kept quiet. */
+.terms-tags li a sup {
+  margin-left: 0.18em;
+  color: var(--tertiary);
+  font-size: 0.66em;
+}
+
+/* Scroll progress — only rendered on single pages (posts). */
+.read-progress {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  height: 2px;
+  pointer-events: none;
+}
+
+body.single .read-progress {
+  display: block;
+}
+
+.read-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--h2-color);
+}
+
+/* Click-to-zoom viewer for post screenshots. */
+.post-content img {
+  cursor: zoom-in;
+}
+
+.img-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  background: var(--theme);
+}
+
+.img-viewer[hidden] {
+  display: none;
+}
+
+.img-viewer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--border);
+  font: 400 0.74rem/1.4 "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
+}
+
+.img-viewer-name {
+  color: var(--tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.img-viewer-close {
+  flex-shrink: 0;
+  padding: 0.28rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--secondary);
+  font: inherit;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.img-viewer-close:hover,
+.img-viewer-close:focus-visible {
+  border-color: var(--signal);
+  color: var(--accent);
+}
+
+.img-viewer-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 1.25rem;
+  overflow: auto;
+}
+
+.img-viewer-stage img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.32);
+  cursor: zoom-out;
 }

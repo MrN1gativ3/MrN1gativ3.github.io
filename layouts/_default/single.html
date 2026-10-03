@@ -33,8 +33,10 @@
         <div class="post-description">{{ . }}</div>
       {{ end }}
       <div class="post-meta">
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
-        <span>&middot;</span>
+        {{ if not .Date.IsZero }}
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
+          <span>&middot;</span>
+        {{ end }}
         <span>{{ .ReadingTime }} min</span>
         {{ with site.Params.author }}
           <span>&middot;</span>

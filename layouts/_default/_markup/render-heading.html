@@ -1,0 +1,3 @@
+{{- /* Visible permalink so any section of a write-up can be linked directly.
+       The id keeps using Hugo's .Anchor so existing TOC links stay valid. */ -}}
+<h{{ .Level }} id="{{ .Anchor }}">{{ .Text }}<a class="heading-anchor" href="#{{ .Anchor }}" aria-label="Permalink to this section">#</a></h{{ .Level }}>

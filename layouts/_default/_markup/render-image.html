@@ -1,0 +1,5 @@
+{{- $u := .Destination -}}
+{{- $alt := .Text -}}
+{{- $res := "" -}}
+{{- with .Page.Resources.GetMatch $u }}{{ $res = . }}{{ end -}}
+<img src="{{ $u | safeURL }}" alt="{{ $alt }}"{{ with $res }} width="{{ .Width }}" height="{{ .Height }}"{{ end }} loading="lazy" decoding="async"{{ with .Title }} title="{{ . }}"{{ end }}>

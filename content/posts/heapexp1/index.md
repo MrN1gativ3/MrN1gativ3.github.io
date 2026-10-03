@@ -2,15 +2,10 @@
 title: "Heap Exploitation Part 1"
 date: 2024-06-10
 draft: false
-description: "Exploring GLIBC Heap"
-intro: "Exploring GLIBC Heap"
+description: "A mental model of the glibc allocator: arenas, chunks, the top chunk and the bins, built before we touch any bug or primitive."
+intro: "A mental model of the glibc allocator: arenas, chunks, the top chunk and the bins, built before we touch any bug or primitive."
 tags: ["heap-exploitation", "reversing", "glibc"]
-image: "cover.svg"
-animcard: "exploitation"
-animcardtitle: "GLIBC Heap Layout"
-animcardnote: "Chunk anatomy, arena structure, and the allocator surface before exploitation."
 showtoc: true
-hideSummary: true
 ---
 ## Intro
 

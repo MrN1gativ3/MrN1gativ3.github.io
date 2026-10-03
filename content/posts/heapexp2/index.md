@@ -2,15 +2,10 @@
 title: "Heap Exploitation Part 2"
 date: 2024-08-16
 draft: false
-description: "Memory Allocation and Deallocation Process"
-intro: "Memory Allocation and Deallocation Process"
+description: "How glibc actually reaches each malloc and free path, and why request size, tcache state and arena state change the route."
+intro: "How glibc actually reaches each malloc and free path, and why request size, tcache state and arena state change the route."
 tags: ["heap-exploitation", "reversing", "glibc"]
-image: "cover.svg"
-animcard: "exploitation"
-animcardtitle: "Allocation Path Trace"
-animcardnote: "Free-list reuse, top chunk growth, and the transition into chunk recycling."
 showtoc: true
-hideSummary: true
 ---
 ### Intro
 
@@ -42,7 +37,7 @@ That is the number you should track while reasoning about chunk placement. It is
 
 > **Allocated chunk example**
 
-![image.png](image.png)
+![Diagram of an allocated chunk showing the size field with its PREV_INUSE bit and the user-data area that the allocator hands a pointer to](image.png)
 
 After the allocator chooses a chunk, it returns a pointer to the user-data area inside that chunk.
 
@@ -88,7 +83,7 @@ So "allocation from free lists" is real, but it is not one global free list. A r
 
 When a suitable freed chunk is reused, glibc marks it in use again and returns its user-data pointer to the program.
 
-![image.png](image-1.png)
+![Diagram of a freed chunk being taken back out of tcache or a bin, marked in use again with its user-data pointer returned to the program](image-1.png)
 
 ### Allocation From the Top Chunk
 
@@ -96,7 +91,7 @@ The **top chunk** is the remainder chunk at the high end of an arena. If glibc c
 
 One important correction here: there is **not** one top chunk for the entire process. The useful mental model is **one top chunk per arena**.
 
-![image.png](image-2.png)
+![Diagram of the top chunk at the high end of an arena being split, with the unused remainder left behind as the new top chunk](image-2.png)
 
 ### Growing an Arena
 
@@ -106,11 +101,11 @@ For the main arena this commonly means extending the heap with `brk`/`sbrk`. For
 
 **Heap layout before requesting more memory**
 
-![Screenshot from 2024-08-15 23-52-42.png](Screenshot_from_2024-08-15_23-52-42.png)
+![Heap layout before arena growth, with the top chunk nearly exhausted and the program break at the end of the mapping](Screenshot_from_2024-08-15_23-52-42.png)
 
 **Heap layout after requesting more memory**
 
-![Screenshot from 2024-08-15 23-54-52.png](a54725da-7e96-4e59-bede-1caeace4ae4a.png)
+![Heap layout after the arena grows via brk, with the program break pushed further out and a larger top chunk](a54725da-7e96-4e59-bede-1caeace4ae4a.png)
 
 ### Using `mmap` for Large Requests
 
@@ -136,7 +131,7 @@ For normal arena chunks, glibc updates chunk state so the allocator can later tr
 
 Also, `free` does **not** normally zero memory. If you see freed chunks getting overwritten during debugging, that usually comes from debugging features such as `glibc.malloc.perturb`, not from the default free path.
 
-![image.png](image-3.png)
+![Diagram of free() updating chunk metadata and clearing the PREV_INUSE bit on the next chunk so the region can later be found as free](image-3.png)
 
 ### 2. Placement Into the Appropriate Structure
 
@@ -149,7 +144,7 @@ After the initial metadata work, the chunk may go to:
 
 This is why describing the result as a "global free list" is misleading. glibc uses multiple allocator-managed structures, many of them per arena and some of them per thread.
 
-![image.png](image-4.png)
+![Flow chart routing a newly freed chunk to a tcache bin, a fastbin, the unsorted bin, or a small or large bin depending on its size class](image-4.png)
 
 ### 3. Consolidation and Reuse
 
@@ -157,7 +152,7 @@ If adjacent free chunks can be merged, glibc may consolidate them into a larger 
 
 One nuance that matters for exploitation: not every free is consolidated immediately. For example, fastbin behavior intentionally delays some consolidation work. So when you analyze a bug, the relevant question is not just "was this chunk freed?" but also "which free path did it take?"
 
-![image.png](image-5.png)
+![Diagram of two adjacent free chunks being consolidated into a single larger free chunk to reduce fragmentation](image-5.png)
 
 ---
 

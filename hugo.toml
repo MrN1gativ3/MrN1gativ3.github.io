@@ -1,5 +1,5 @@
 baseURL = "https://mrn1gativ3.github.io/"
-languageCode = "en-us"
+locale = "en-us"
 title = "MrN1gativ3"
 enableRobotsTXT = true
 
@@ -28,6 +28,16 @@ url = "https://github.com/MrN1gativ3"
 name = "x"
 label = "X"
 url = "https://x.com/MrN1gativ3"
+
+[[params.social]]
+name = "youtube"
+label = "YouTube"
+url = "https://www.youtube.com/@mrn1gativ3"
+
+[[params.social]]
+name = "twitch"
+label = "Twitch"
+url = "https://www.twitch.tv/n1gativ3"
 
 [markup]
   [markup.goldmark]

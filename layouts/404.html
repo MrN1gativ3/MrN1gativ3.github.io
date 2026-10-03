@@ -1,0 +1,43 @@
+{{ define "main" }}
+  <article class="post-single notfound">
+    <header class="post-header">
+      <div class="breadcrumbs">
+        <a href="{{ "/" | relURL }}">Home</a>
+        <span>&middot;</span>
+        <span>404</span>
+      </div>
+      <p class="notfound-code">404 // exit status 1</p>
+      <h1 class="post-title">command not found</h1>
+      <div class="post-description">The path you requested does not exist on this host.</div>
+    </header>
+
+    <div class="post-content">
+      <div class="terminal notfound-terminal">
+        <div class="terminal-bar">
+          <span class="terminal-dot"></span>
+          <span class="terminal-dot"></span>
+          <span class="terminal-dot"></span>
+          <span class="terminal-title">bash &mdash; 80&times;24</span>
+        </div>
+        <pre class="terminal-body"><code><span class="term-prompt">user@mrn1gativ3</span>:<span class="term-path">~</span>$ cd <span data-404-path>/that/path</span>
+<span class="term-err">bash: cd: <span data-404-path>/that/path</span>: No such file or directory</span>
+<span class="term-prompt">user@mrn1gativ3</span>:<span class="term-path">~</span>$ <span class="term-cursor"></span></code></pre>
+      </div>
+
+      <p>Try one of these instead:</p>
+      <ul class="notfound-links">
+        <li><a href="{{ "/" | relURL }}">~/ <span class="notfound-key">home</span></a> &mdash; latest posts</li>
+        <li><a href="{{ "/archive/" | relURL }}">~/ <span class="notfound-key">archive</span></a> &mdash; everything by year</li>
+        <li><a href="{{ "/tags/" | relURL }}">~/ <span class="notfound-key">tags</span></a> &mdash; browse by topic</li>
+      </ul>
+    </div>
+  </article>
+  <script>
+    (() => {
+      const path = window.location.pathname.replace(/\/+$/, "") || "/";
+      document.querySelectorAll("[data-404-path]").forEach((el) => {
+        el.textContent = path;
+      });
+    })();
+  </script>
+{{ end }}

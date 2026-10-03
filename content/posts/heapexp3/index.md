@@ -2,15 +2,10 @@
 title: "Heap Exploitation Part 3"
 date: 2024-09-26
 draft: false
-description: "Heap Overflow"
-intro: "Heap Overflow"
+description: "A heap overflow walked from the bug to a heap-resident function pointer, and why a partial pointer overwrite is enough."
+intro: "A heap overflow walked from the bug to a heap-resident function pointer, and why a partial pointer overwrite is enough."
 tags: ["heap-exploitation", "reversing", "glibc"]
-image: "cover.svg"
-animcard: "reversing"
-animcardtitle: "Heap Overflow Dispatch"
-animcardnote: "Control-flow recovery, overwritten pointers, and the final call-site pivot."
 showtoc: true
-hideSummary: true
 ---
 ### Intro
 
@@ -20,7 +15,7 @@ In this post I will walk through a small heap-overflow challenge and show how th
 
 ### Binary Info
 
-![Screenshot at 2024-09-26 12-50-04.png](Screenshot_at_2024-09-26_12-50-04.png)
+![file and checksec output for the challenge binary, recompiled without PIE or a stack canary so addresses stay stable](Screenshot_at_2024-09-26_12-50-04.png)
 
 For this write-up I recompiled the binary from source and disabled PIE and the stack canary. Disabling those protections keeps function addresses stable between runs and makes the control-flow goal easier to explain.
 
@@ -110,11 +105,11 @@ The target function is `shell()`.
 
 If we run the binary with a normal input, the string comparison fails and `f->fp` stays `NULL`, so the program calls `fail()`.
 
-![Screenshot at 2024-09-26 14-33-58.png](Screenshot_at_2024-09-26_14-33-58.png)
+![Terminal output for an ordinary argument: the string comparison fails, f->fp stays NULL and the program prints its failure message](Screenshot_at_2024-09-26_14-33-58.png)
 
 If we pass `"exploited"`, the comparison succeeds and the program stores the address of `exploit` in `f->fp`.
 
-![Screenshot at 2024-09-26 14-41-50.png](b629a6fe-4269-4e2a-8309-cb8c22b116fe.png)
+![Terminal output for the argument "exploited", showing f->fp assigned the address of exploit](b629a6fe-4269-4e2a-8309-cb8c22b116fe.png)
 
 At this point the intended program logic is clear. The next step is figuring out how the heap overflow changes that logic.
 
@@ -126,11 +121,11 @@ A first idea might be to pass `"exploited"` followed by a long tail of `A`s:
 
 `exploitedAAAAAAAAAAAAAAAAAAAA...`
 
-![Screenshot at 2024-09-26 17-19-07.png](9cd1d124-ef0a-4336-9cb2-c3d274dd20a8.png)
+![Terminal output for the naive payload: "exploited" followed by a long run of A characters](9cd1d124-ef0a-4336-9cb2-c3d274dd20a8.png)
 
 With a longer input we do get an overflow:
 
-![Screenshot at 2024-09-26 17-21-35.png](e7ab0639-1011-4530-8132-bd4f25260160.png)
+![Terminal output showing the longer input overflowing past the data chunk into the adjacent function-pointer chunk](e7ab0639-1011-4530-8132-bd4f25260160.png)
 
 So why does this not immediately give us control of the function pointer?
 
@@ -138,11 +133,11 @@ Because the same input that overflows the heap also satisfies the `strncmp(..., 
 
 You can see the two heap allocations sitting next to each other here:
 
-![Screenshot at 2024-09-26 17-32-33.png](Screenshot_at_2024-09-26_17-32-33.png)
+![Heap dump showing the two malloc'd chunks, value and f, allocated one after the other](Screenshot_at_2024-09-26_17-32-33.png)
 
 And after `strcpy`, the function pointer region really is corrupted:
 
-![Screenshot at 2024-09-26 17-41-37.png](Screenshot_at_2024-09-26_17-41-37.png)
+![Heap dump after strcpy, showing the function-pointer region corrupted by the overflow](Screenshot_at_2024-09-26_17-41-37.png)
 
 But then execution reaches this block:
 
@@ -154,11 +149,11 @@ if (strncmp(value->string, "exploited", 9) == 0) {
 
 That is why the next snapshot shows `f->fp` restored to the address of `exploit`:
 
-![Screenshot at 2024-09-26 18-23-42.png](Screenshot_at_2024-09-26_18-23-42.png)
+![GDB stepping into strncmp with the input "exploited" plus padding compared against the literal "exploited", n set to 9](Screenshot_at_2024-09-26_18-23-42.png)
 
-![Screenshot at 2024-09-26 18-34-43.png](103070e0-a6d9-408c-920b-018703d2fd79.png)
+![GDB disassembly of the branch body showing mov qword ptr [rax], rdx writing the address of exploit into f->fp at 0x4052d0](103070e0-a6d9-408c-920b-018703d2fd79.png)
 
-![Screenshot at 2024-09-26 18-41-20.png](973adb6a-cc34-46ad-a323-5b9774ad0ede.png)
+![Heap dump with "exploited" plus A padding filling the data chunk while f->fp at 0x4052d0 holds the restored address of exploit](973adb6a-cc34-46ad-a323-5b9774ad0ede.png)
 
 So the lesson is simple: if we want to control `f->fp`, we must **avoid** the `strncmp` success path.
 
@@ -168,7 +163,7 @@ So the lesson is simple: if we want to control `f->fp`, we must **avoid** the `s
 
 Instead of starting the input with `"exploited"`, we use a non-matching pattern such as a long run of `A`s:
 
-![Screenshot at 2024-09-26 18-57-18.png](Screenshot_at_2024-09-26_18-57-18.png)
+![Terminal running an all-A payload: fp is printed as 0x6161616161616161 and the program segfaults on the indirect call](Screenshot_at_2024-09-26_18-57-18.png)
 
 Now the program crashes because `f->fp` has been overwritten with attacker-controlled bytes like `0x616161...`, and the indirect call tries to jump to an invalid address.
 
@@ -186,11 +181,11 @@ There are two clean ways to calculate the overwrite distance.
 
 #### Using a cyclic pattern
 
-![Screenshot at 2024-09-26 19-07-09.png](91c15284-d609-4547-977c-fa7f77b1a58f.png)
+![Finding the offset with a cyclic pattern: the crash address 0x6161616e6161616d is passed to pwn cyclic -l, which returns 48](91c15284-d609-4547-977c-fa7f77b1a58f.png)
 
 #### Using the heap layout directly
 
-![Screenshot at 2024-09-26 17-32-33.png](Screenshot_at_2024-09-26_17-32-33-1.png)
+![Heap layout used to read the offset directly, with the input buffer starting at 0x4052a0 and f->fp stored at 0x4052d0](Screenshot_at_2024-09-26_17-32-33-1.png)
 
 In the heap layout screenshot:
 
@@ -260,7 +255,7 @@ Why this works in this specific lab:
 
 ### Result
 
-![Screenshot at 2024-09-26 20-09-42.png](Screenshot_at_2024-09-26_20-09-42.png)
+![The exploit script running to completion: pwntools reports PWNED, calls 0x4011f6 and drops into an interactive shell listing the challenge directory](Screenshot_at_2024-09-26_20-09-42.png)
 
 The exploit succeeds and the program ends up calling `shell()`.
 

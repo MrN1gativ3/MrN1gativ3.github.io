@@ -14,21 +14,6 @@
     </footer>
   </article>
 
-  {{ with site.Taxonomies.tags }}
-    <section class="home-tags">
-      <header class="page-header">
-        <h2>Tags</h2>
-      </header>
-      <ul class="terms-tags">
-        {{ range first 12 .ByCount }}
-          <li>
-            <a href="{{ .Page.RelPermalink }}">#{{ .Page.Title }}<sup><strong><sup>{{ .Count }}</sup></strong></sup></a>
-          </li>
-        {{ end }}
-      </ul>
-    </section>
-  {{ end }}
-
   {{ range $posts.ByDate.Reverse }}
     <article class="post-entry">
       <header class="entry-header">
@@ -63,5 +48,20 @@
         <h2>No posts yet</h2>
       </header>
     </article>
+  {{ end }}
+
+  {{ with site.Taxonomies.tags }}
+    <section class="home-tags">
+      <header class="page-header">
+        <h2>Tags</h2>
+      </header>
+      <ul class="terms-tags">
+        {{ range first 12 .ByCount }}
+          <li>
+            <a href="{{ .Page.RelPermalink }}">#{{ .Page.Title }}<sup>{{ .Count }}</sup></a>
+          </li>
+        {{ end }}
+      </ul>
+    </section>
   {{ end }}
 {{ end }}

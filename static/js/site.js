@@ -174,33 +174,6 @@
     });
   };
 
-  const homeDecks = Array.from(document.querySelectorAll("[data-labdeck]"));
-
-  homeDecks.forEach((deck) => {
-    const tabs = Array.from(deck.querySelectorAll("[data-lab-tab]"));
-    const panels = Array.from(deck.querySelectorAll("[data-lab-panel]"));
-
-    const showPanel = (name) => {
-      tabs.forEach((tab) => {
-        const active = tab.dataset.labTab === name;
-        tab.classList.toggle("is-active", active);
-        tab.setAttribute("aria-selected", active ? "true" : "false");
-      });
-
-      panels.forEach((panel) => {
-        const active = panel.dataset.labPanel === name;
-        panel.classList.toggle("is-active", active);
-        panel.hidden = !active;
-      });
-    };
-
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        showPanel(tab.dataset.labTab);
-      });
-    });
-  });
-
   const playLabs = Array.from(document.querySelectorAll("[data-playlab]"));
 
   playLabs.forEach((lab) => {
@@ -1248,4 +1221,96 @@
     wrapper.style.position = "relative";
     wrapper.appendChild(button);
   });
+
+  // Reading progress — the element is only present on single (post) pages.
+  const progressTrack = document.querySelector(".read-progress");
+  const progressBar = progressTrack && progressTrack.querySelector("span");
+
+  if (progressBar && document.body.classList.contains("single")) {
+    const syncProgress = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+      progressBar.style.width = (ratio * 100).toFixed(2) + "%";
+      progressTrack.style.visibility = max > 120 ? "visible" : "hidden";
+    };
+
+    syncProgress();
+    window.addEventListener("scroll", syncProgress, { passive: true });
+    window.addEventListener("resize", syncProgress);
+  }
+
+  // Click-to-zoom for post screenshots.
+  const zoomable = Array.from(document.querySelectorAll(".post-content img"));
+
+  if (zoomable.length) {
+    const viewer = document.createElement("div");
+    viewer.className = "img-viewer";
+    viewer.hidden = true;
+    viewer.setAttribute("role", "dialog");
+    viewer.setAttribute("aria-modal", "true");
+    viewer.setAttribute("aria-label", "Image preview");
+    viewer.innerHTML =
+      '<div class="img-viewer-bar">' +
+      '<span class="img-viewer-name"></span>' +
+      '<button type="button" class="img-viewer-close">[esc] close</button>' +
+      "</div>" +
+      '<div class="img-viewer-stage"><img alt=""></div>';
+    document.body.appendChild(viewer);
+
+    const viewerImg = viewer.querySelector("img");
+    const viewerName = viewer.querySelector(".img-viewer-name");
+    const viewerClose = viewer.querySelector(".img-viewer-close");
+    const stage = viewer.querySelector(".img-viewer-stage");
+    let opener = null;
+
+    const sourceOf = (img) => img.currentSrc || img.src;
+
+    const openViewer = (img) => {
+      opener = img;
+      const src = sourceOf(img);
+      viewerName.textContent = decodeURIComponent(src.split("/").pop() || src);
+      viewerImg.src = src;
+      viewer.hidden = false;
+      document.body.style.overflow = "hidden";
+      viewerClose.focus();
+    };
+
+    const closeViewer = () => {
+      if (viewer.hidden) {
+        return;
+      }
+      viewer.hidden = true;
+      viewerImg.removeAttribute("src");
+      document.body.style.overflow = "";
+      if (opener) {
+        opener.focus();
+      }
+      opener = null;
+    };
+
+    zoomable.forEach((img) => {
+      img.setAttribute("tabindex", "0");
+      img.setAttribute("role", "button");
+      img.setAttribute(
+        "aria-label",
+        (img.alt ? img.alt + " " : "") + "(click to view full size)"
+      );
+
+      img.addEventListener("click", () => openViewer(img));
+      img.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openViewer(img);
+        }
+      });
+    });
+
+    viewerClose.addEventListener("click", closeViewer);
+    stage.addEventListener("click", closeViewer);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeViewer();
+      }
+    });
+  }
 })();

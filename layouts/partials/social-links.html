@@ -1,10 +1,15 @@
+{{- $icons := hugo.Data.socialicons | default dict -}}
 {{ with site.Params.social }}
   <ul class="social-icons">
     {{ range . }}
       {{ $label := .label | default (.name | title) }}
       <li>
-        <a href="{{ .url }}" title="{{ $label }}" aria-label="{{ $label }}" {{ if not (hasPrefix .url "mailto:") }}target="_blank" rel="noopener noreferrer"{{ end }}>
+        <a href="{{ .url }}" title="{{ $label }}" aria-label="{{ $label }}"{{ if not (hasPrefix .url "mailto:") }} target="_blank" rel="noopener noreferrer"{{ end }}>
+          {{- with index $icons .name }}
+          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="{{ . }}"/></svg>
+          {{- else }}
           <span class="social-prefix">$</span>
+          {{- end }}
           <span class="social-name">{{ lower $label }}</span>
         </a>
       </li>
