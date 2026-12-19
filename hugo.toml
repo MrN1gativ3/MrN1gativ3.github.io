@@ -1,5 +1,6 @@
 baseURL = "https://mrn1gativ3.github.io/"
 locale = "en-us"
+timeZone = "Asia/Kolkata"
 title = "MrN1gativ3"
 enableRobotsTXT = true
 

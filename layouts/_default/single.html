@@ -17,9 +17,9 @@
   {{ if isset .Params "tocopen" }}
     {{ $tocOpen = .Params.tocopen }}
   {{ end }}
-  {{ $hasToc := gt (len (findRE "<li" $tocMarkup)) 0 }}
+  {{ $hasToc := and $showToc (gt (len (findRE "<li" $tocMarkup)) 0) }}
 
-  <article class="post-single">
+  <article class="post-single{{ if $hasToc }} post-with-toc{{ end }}">
     <header class="post-header">
       <div class="breadcrumbs">
         <a href="{{ "/" | relURL }}">Home</a>
@@ -45,7 +45,7 @@
       </div>
     </header>
 
-    {{ if and $showToc $hasToc }}
+    {{ if $hasToc }}
       <div class="toc">
         <details{{ if $tocOpen }} open{{ end }}>
           <summary><span class="details">Table of Contents</span></summary>
@@ -53,6 +53,10 @@
             {{ $tocMarkup }}
           </div>
         </details>
+      </div>
+      <div class="post-index">
+        <p id="post-index-title">Table of contents</p>
+        {{ replace $tocMarkup `id="TableOfContents"` `aria-labelledby="post-index-title"` | safeHTML }}
       </div>
     {{ end }}
 
