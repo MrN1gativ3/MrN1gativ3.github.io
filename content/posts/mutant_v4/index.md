@@ -152,7 +152,7 @@ The UDP socket matches the source port in the DNS capture. The perf and BPF desc
 
 The process was waiting in `hrtimer_nanosleep` when checked, and its `/proc/<pid>/io` counters increased between checks. That fits the periodic activity seen during the capture.
 
-![Live process evidence](02-live-process.png)
+![Selected live process output showing the deleted executable, open descriptors, and sleep state.](02-live-process.png)
 
 #### Persistence artifacts on disk
 
@@ -166,7 +166,7 @@ The cron file set `SHELL=/bin/sh` and `PATH=/usr/local/sbin:/usr/local/bin:/usr/
 
 The initial capture showed no root user crontab entry and no active `kworker` systemd unit or associated logs. A separate traced run recorded a symlink for a different unit, detailed under **Syscall trace**.
 
-![Persistence evidence](04-persistence-cleanup.png)
+![Selected persistence output showing the cron entry, installed binary hash, and immutable flag.](04-persistence-cleanup.png)
 
 ### Network behavior (observed)
 
