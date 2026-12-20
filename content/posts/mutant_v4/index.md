@@ -27,7 +27,7 @@ Mutant-v4 (MOB) is a stripped, statically linked Rust x86-64 ELF. The clearest f
 
 ## What stood out in this sample
 
-The static triage notes list `111.90.143.21` for builds discussed in the [cowrAI family write-up](https://cowrai.com/research/mutant-v4-botnet/). That address also appears in this ELF. The tentative trailer parse pointed to `149.245.193.90`, the destination of the DNS TXT queries in my capture.
+The ELF contains the IP address `111.90.143.21`. The tentative configuration trailer parse pointed to `149.245.193.90`, the destination of the DNS TXT queries in my capture.
 
 The ELF contains a Monero wallet and pool names. I saw no pool connection in the initial capture. The later network trace recorded TLS traffic to an address returned for `pool.hashvault.pro`.
 
