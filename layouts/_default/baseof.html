@@ -110,8 +110,10 @@
     </main>
 
     <footer class="footer">
-      <span>&copy; {{ now.Year }} <a href="{{ "/" | relURL }}">{{ site.Title }}</a></span>
-      <span>{{ site.Params.footerText }}</span>
+      <div class="footer-inner">
+        <span>&copy; {{ now.Year }} <a href="{{ "/" | relURL }}">{{ site.Title }}</a></span>
+        <span>{{ site.Params.footerText }}</span>
+      </div>
     </footer>
 
     <a href="#top" aria-label="Go to top" title="Go to top" class="top-link" id="top-link">

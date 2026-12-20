@@ -162,7 +162,7 @@ The process was waiting in `hrtimer_nanosleep` when checked, and its `/proc/<pid
 | `/etc/cron.d/kworker` | Scheduled the installed binary to run as root every 15 minutes. |
 | `/var/tmp/.kworker2.lock` | Present on disk and open for writing by the process. |
 
-The cron file set `SHELL=/bin/sh` and `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`. The full cron entry is listed under **Behavioral markers**.
+The cron file set `SHELL=/bin/sh` and `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`. The full cron entry is listed in the IOC table.
 
 The initial capture showed no root user crontab entry and no active `kworker` systemd unit or associated logs. A separate traced run recorded a symlink for a different unit, detailed under **Syscall trace**.
 
@@ -236,87 +236,55 @@ ThreatFox listed `149.245.193.90:53` as coinminer command-and-control infrastruc
 
 ## Indicators of compromise (IOCs)
 
-### Hashes
+| Type | Indicator |
+| --- | --- |
+| SHA256 | `b6bc761209dd20e2f2e1f1d1e0138d15c50986fc6bfa122eeef5663d8b3e6c9a` |
+| SHA1 | `9824ec94a85404284edc16aacb3166a3dc840950` |
+| MD5 | `045c8e9915a79da730d12e5b8e47aac5` |
+| File path | `/usr/local/bin/kworker` |
+| File path | `/etc/cron.d/kworker` |
+| File path | `/var/tmp/.kworker2.lock` |
+| File path | `/var/tmp/kworker` |
+| File path | `/root/agent_dbg.log` |
+| File path | `/dev/shm/.otas` |
+| File path | `/etc/systemd/system/systemd-networkd-wait-online-helper.service` |
+| File path | `/etc/systemd/system/multi-user.target.wants/systemd-networkd-wait-online-helper.service` |
+| File path | `/etc/systemd/system/kworker.service` |
+| File path | `~/.config/systemd/user/kworker.service` |
+| Network | `t1.ghost-relay.net` (observed DNS TXT) |
+| Network | `t84ef313e.task.t1.ghost-relay.net` (observed) |
+| Network | `149.245.193.90` (DNS server observed) |
+| Network | `111.90.143.21:80` |
+| Network | `cdn.ghost-relay.net` |
+| Network | `stratum+ssl://pool.hashvault.pro:443` |
+| Network | `139.180.185.71:443` (TLS traffic after pool.hashvault.pro lookup) |
+| Network | `stratum+ssl://pool.hashvault.sh:443` |
+| Behavior | Process masquerade: `kworker/0:1` |
+| Behavior | Deleted executable still running from memory |
+| Behavior | Cron persistence: `*/15 * * * * root /usr/local/bin/kworker >/dev/null 2>&1` |
+| Behavior | Immutable installed binary (chattr +i) |
+| Behavior | DNS TXT chunked label pattern: `<counter>-<n>-6.<encoded>.t1.ghost-relay.net` |
+| Static lead | `/var/tmp/.x/install.log` |
+| Static lead | `/var/tmp/.x/installed` |
+| Static lead | `MUT4CFG1` |
+| Static lead | `MOBOK1` |
+| Static lead | `phantom-state/1.4` |
+| Runtime log | `thr:enter engine=StratumClient` |
+| Runtime log | `thr:stratum_start rpc=149.245.193.90:3333` |
+| Runtime log | `hpc:hasher_ok kernel=randomx` |
+| Runtime log | `hpc:boot:login_ok` |
+| Runtime log | `hpc:boot:login_job_ok` |
+| Runtime log | `hpc:boot:session_run` |
+| Runtime log | `MESH_PING` |
+| Wallet | `49UVLgnvY9UN7pBKdH13YfWaXp7MSesUk6Ryk4Vqj8WTgzdbbKt45C8eH6oXofPRA8iKK7d82DuXDHNPyHg8Zi7EHD7E52B` |
 
-```text
-SHA256: b6bc761209dd20e2f2e1f1d1e0138d15c50986fc6bfa122eeef5663d8b3e6c9a
-SHA1: 9824ec94a85404284edc16aacb3166a3dc840950
-MD5: 045c8e9915a79da730d12e5b8e47aac5
-```
+Static leads come from the ELF. Runtime log markers were recorded in `/root/agent_dbg.log` after the TXT reply. The log referenced `149.245.193.90:3333`, but the trace did not establish a connection to that port. Several runtime markers also appear as fragments in the ELF. The trace confirmed creation of `/dev/shm/.otas`, which also appears in the binary.
 
-### File paths / names
+## MITRE ATT&CK mapping
 
-```text
-/usr/local/bin/kworker
-/etc/cron.d/kworker
-/var/tmp/.kworker2.lock
-/var/tmp/kworker
-/root/agent_dbg.log
-/dev/shm/.otas
-/etc/systemd/system/systemd-networkd-wait-online-helper.service
-/etc/systemd/system/multi-user.target.wants/systemd-networkd-wait-online-helper.service
-/etc/systemd/system/kworker.service
-~/.config/systemd/user/kworker.service
-```
-
-### Network / domains / IPs
-
-```text
-t1.ghost-relay.net (observed DNS TXT)
-t84ef313e.task.t1.ghost-relay.net (observed)
-149.245.193.90 (DNS server observed)
-111.90.143.21:80
-cdn.ghost-relay.net
-stratum+ssl://pool.hashvault.pro:443
-139.180.185.71:443 (TLS traffic after pool.hashvault.pro lookup)
-stratum+ssl://pool.hashvault.sh:443
-```
-
-### Behavioral markers
-
-```text
-Process masquerade: kworker/0:1
-Deleted executable still running from memory
-Cron persistence: */15 * * * * root /usr/local/bin/kworker >/dev/null 2>&1
-Immutable installed binary (chattr +i)
-DNS TXT chunked label pattern: <counter>-<n>-6.<encoded>.t1.ghost-relay.net
-```
-
-### Static hunting leads
-
-These paths and markers appear in the ELF. The paths are leads to check on disk.
-
-```text
-/var/tmp/.x/install.log
-/var/tmp/.x/installed
-MUT4CFG1
-MOBOK1
-phantom-state/1.4
-```
-
-### Runtime log markers
-
-These entries appeared in `/root/agent_dbg.log` after the TXT reply. The log referenced `149.245.193.90:3333`, but the trace did not establish a connection to that port.
-
-```text
-thr:enter engine=StratumClient
-thr:stratum_start rpc=149.245.193.90:3333
-hpc:hasher_ok kernel=randomx
-hpc:boot:login_ok
-hpc:boot:login_job_ok
-hpc:boot:session_run
-MESH_PING
-```
-
-The ELF also contains the fragments `thr:enter engine=`, `hasher_ok kernel=`, `boot:login_ok`, `boot:login_job_ok`, and `boot:session_run`. The path `/dev/shm/.otas` appears in the binary and in the successful directory creation recorded by the trace.
-
-### Mining / wallet
-
-```text
-49UVLgnvY9UN7pBKdH13YfWaXp7MSesUk6Ryk4Vqj8WTgzdbbKt45C8eH6oXofPRA8iKK7d82DuXDHNPyHg8Zi7EHD7E52B
-```
-
-## Limitations
-
-- The captures did not establish direct-IP HTTP C2 or SSH key insertion.
-- Stratum login and job receipt are reported by the sample’s debug log. The TLS payload and any share submission or acceptance remain unverified.
+| Technique | Evidence in this sample |
+| --- | --- |
+| [T1036.005 Match Legitimate Resource Name or Location](https://attack.mitre.org/techniques/T1036/005/) | A user-space process ran as `kworker/0:1`, mimicking a Linux kernel worker. |
+| [T1053.003 Cron](https://attack.mitre.org/techniques/T1053/003/) | `/etc/cron.d/kworker` scheduled the installed binary to run as root every 15 minutes. |
+| [T1071.004 DNS](https://attack.mitre.org/techniques/T1071/004/) | The sample sent TXT queries to `149.245.193.90:53` and logged a mining task after a reply. |
+| [T1496.001 Compute Hijacking](https://attack.mitre.org/techniques/T1496/001/) | The sample initialized RandomX and reported a Stratum login and job receipt. Accepted shares remain unverified. |

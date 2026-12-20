@@ -242,10 +242,11 @@ html[data-theme="dark"] #moon {
   padding: 2rem 0 4rem;
 }
 
-.footer {
+.footer-inner {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
   padding-bottom: 3rem;
   color: var(--secondary);
   font-size: 0.95rem;
@@ -2226,7 +2227,7 @@ body::before {
   padding: 1.45rem 0 3rem;
 }
 
-.footer {
+.footer-inner {
   padding-top: 0.9rem;
   padding-bottom: 2.5rem;
   border-top: 1px solid var(--border);
@@ -2612,11 +2613,13 @@ body::before {
   .home > .main,
   .home > .footer,
   .single:has(.post-with-toc) > .header,
+  .single:has(.post-with-toc) > .footer,
   .main:has(> .post-with-toc) {
     width: min(100% - 3rem, 1320px);
   }
 
-  .single:has(.post-with-toc) > .header .nav {
+  .single:has(.post-with-toc) > .header .nav,
+  .single:has(.post-with-toc) > .footer .footer-inner {
     margin-right: calc(14rem + clamp(1.5rem, 3vw, 3rem));
   }
 
@@ -2774,6 +2777,10 @@ body::before {
   font-size: 0.95rem;
   line-height: 1.4;
   margin-block: 0.75rem;
+}
+
+.post-content #mitre-attck-mapping + table a:not(:hover):not(:focus-visible) {
+  text-decoration: none;
 }
 
 .post-content pre {
