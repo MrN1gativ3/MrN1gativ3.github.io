@@ -1,9 +1,5 @@
 {{ define "main" }}
-  <header class="section-card">
-    <h1>{{ .Title }}</h1>
-  </header>
-
-  <ul class="terms-tags tag-directory">
+  <ul class="terms-tags tag-directory" aria-label="{{ .Title }}">
     {{ range .Data.Terms.Alphabetical }}
       <li>
         <a href="{{ .Page.RelPermalink }}">

@@ -2975,6 +2975,8 @@ body.single::before {
 .archive-entry {
   grid-template-columns: 4rem minmax(0, 1fr);
   gap: 0.75rem;
+  padding-inline-start: 0.65rem;
+  border-inline-start: 3px solid var(--signal);
 }
 
 .archive-entry + .archive-entry {
@@ -3005,6 +3007,7 @@ body.single::before {
   justify-content: space-between;
   min-height: 2.75rem;
   padding: 0.55rem 0.75rem;
+  border-inline-start: 3px solid var(--signal);
   border-radius: 0.45rem;
   font: 600 0.95rem/1.35 "Segoe UI", system-ui, sans-serif;
   overflow-wrap: anywhere;
