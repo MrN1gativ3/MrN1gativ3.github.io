@@ -2,10 +2,12 @@
 title: "Heap Exploitation Part 1"
 date: 2024-06-10
 draft: false
+homeThumbnail: "heap-01.webp"
 description: "A mental model of the glibc allocator: arenas, chunks, the top chunk and the bins, built before we touch any bug or primitive."
 intro: "A mental model of the glibc allocator: arenas, chunks, the top chunk and the bins, built before we touch any bug or primitive."
 tags: ["heap-exploitation", "reversing", "glibc"]
 showtoc: true
+heapseriespart: 1
 ---
 ## Intro
 

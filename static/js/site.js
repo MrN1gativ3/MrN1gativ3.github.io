@@ -1227,9 +1227,26 @@
   const progressBar = progressTrack && progressTrack.querySelector("span");
 
   if (progressBar && document.body.classList.contains("single")) {
+    const indexLinks = Array.from(document.querySelectorAll(".post-index a[href^='#']"), (link) => ({
+      link,
+      heading: document.getElementById(decodeURIComponent(link.hash.slice(1)))
+    })).filter(({ heading }) => heading);
+    const desktopIndex = window.matchMedia("(min-width: 1280px)");
+    let currentLink;
+
     const syncProgress = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const ratio = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+      const nextLink = desktopIndex.matches
+        ? indexLinks.findLast(({ heading }) => heading.getBoundingClientRect().top <= 40)?.link
+        : undefined;
+
+      if (nextLink !== currentLink) {
+        currentLink?.removeAttribute("aria-current");
+        nextLink?.setAttribute("aria-current", "location");
+        currentLink = nextLink;
+      }
+
       progressBar.style.width = (ratio * 100).toFixed(2) + "%";
       progressTrack.style.visibility = max > 120 ? "visible" : "hidden";
     };

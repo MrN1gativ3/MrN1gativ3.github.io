@@ -2,10 +2,12 @@
 title: "Heap Exploitation Part 3"
 date: 2024-09-26
 draft: false
+homeThumbnail: "heap-03.webp"
 description: "A heap overflow walked from the bug to a heap-resident function pointer, and why a partial pointer overwrite is enough."
 intro: "A heap overflow walked from the bug to a heap-resident function pointer, and why a partial pointer overwrite is enough."
 tags: ["heap-exploitation", "reversing", "glibc"]
 showtoc: true
+heapseriespart: 3
 ---
 ### Intro
 

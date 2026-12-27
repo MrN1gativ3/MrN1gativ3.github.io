@@ -2,6 +2,7 @@
 title: "No File, No Path, Still Running: Inside Linux Fileless Execution"
 date: 2026-08-03
 draft: false
+homeThumbnail: "fileless.webp"
 description: "A syscall-by-syscall walkthrough of Linux fileless execution: memfd_create, write and execveat with AT_EMPTY_PATH, end to end."
 intro: "A syscall-by-syscall walkthrough of Linux fileless execution: memfd_create, write and execveat with AT_EMPTY_PATH, end to end."
 tags: ["Linux", "Fileless Malware", "Fileless Execution", "Linux Internals"]

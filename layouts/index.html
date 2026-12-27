@@ -1,51 +1,49 @@
 {{ define "main" }}
   {{ $posts := where site.RegularPages "Section" "posts" }}
 
-  <article class="first-entry home-info">
-    <header class="entry-header">
-      <h1>{{ site.Params.homeTitle | default site.Title }}</h1>
-    </header>
-    <div class="entry-content">
-      {{ with site.Params.homeDescription }}<p>{{ . }}</p>{{ end }}
-      {{ with site.Params.homeIntro }}<p>{{ . }}</p>{{ end }}
-    </div>
-    <footer class="entry-footer">
-      {{ partial "social-links.html" . }}
-    </footer>
-  </article>
+  <section class="home-profile" aria-labelledby="home-profile-title">
+    <h1 id="home-profile-title">{{ site.Title }}</h1>
+    {{ partial "social-links.html" . }}
+  </section>
 
+  <h2 class="home-list-title">Latest write-ups</h2>
   {{ range $posts.ByDate.Reverse }}
-    <article class="post-entry">
-      <header class="entry-header">
-        <h2 class="entry-hint-parent"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-      </header>
-
-      {{ if not .Params.hideSummary }}
-        {{ $summary := .Description }}
-        {{ if not $summary }}
-          {{ $summary = .Summary | plainify | truncate 220 }}
-        {{ end }}
-        {{ with $summary }}
-          <div class="entry-content">
-            <p>{{ . }}</p>
-          </div>
-        {{ end }}
+    <article class="post-entry home-entry">
+      {{ $thumbnail := "logo.png" }}
+      {{ with .Params.homeThumbnail }}
+        {{ $thumbnail = printf "post-covers/%s" . }}
       {{ end }}
+      <div class="home-entry-preview">
+        <img src="{{ $thumbnail | relURL }}" width="320" height="200" alt="" loading="lazy" decoding="async">
+      </div>
+      <div>
+        <header class="entry-header">
+          <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        </header>
 
-      <footer class="entry-footer">
-        <span title="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</span>
-        <span>&middot;</span>
-        <span>{{ .ReadingTime }} min</span>
-        {{ with site.Params.author }}
-          <span>&middot;</span>
-          <span>{{ . }}</span>
+        {{ if not .Params.hideSummary }}
+          {{ $summary := .Description }}
+          {{ if not $summary }}
+            {{ $summary = .Summary | plainify | truncate 220 }}
+          {{ end }}
+          {{ with $summary }}
+            <div class="entry-content">
+              <p>{{ . }}</p>
+            </div>
+          {{ end }}
         {{ end }}
-      </footer>
+
+        <footer class="entry-footer">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+          <span>&middot;</span>
+          <span>{{ .ReadingTime }} min</span>
+        </footer>
+      </div>
     </article>
   {{ else }}
     <article class="post-entry">
       <header class="entry-header">
-        <h2>No posts yet</h2>
+        <p>No posts yet</p>
       </header>
     </article>
   {{ end }}

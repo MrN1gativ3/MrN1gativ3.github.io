@@ -2,6 +2,7 @@
 title: "Technical Analysis: mutant-v4 (MOB) Linux Bot/Miner Masquerading as kworker"
 date: 2026-12-20
 draft: false
+homeThumbnail: "mutant-v4.webp"
 description: "A stripped, statically linked Rust x86-64 Linux ELF identified as mutant-v4 (MOB), a suspected bot and cryptocurrency miner."
 intro: "Mutant-v4 showed up as kworker and kept running after its executable disappeared from disk. I also found a cron entry and captured repeated DNS TXT queries."
 tags: ["malware-analysis", "linux", "rust", "elf", "botnet", "dns-tunneling", "persistence", "monero"]

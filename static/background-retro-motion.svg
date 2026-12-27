@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 320 180" shape-rendering="crispEdges">
+  <style>
+    .near-stars { animation: drift 14s linear infinite alternate; }
+    .beacons { animation: blink 5s steps(1, end) infinite; }
+
+    @keyframes drift {
+      from { transform: translateX(-6px); }
+      to { transform: translateX(6px); }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: .5; }
+      60% { opacity: .18; }
+    }
+  </style>
+  <path class="near-stars" fill="#d2acf5" opacity=".5" d="M21 20h1v3h-1zM20 21h3v1h-3zM63 53h1v1h-1zM102 31h1v3h-1zM101 32h3v1h-3zM131 17h1v1h-1zM169 58h1v1h-1zM196 14h1v3h-1zM195 15h3v1h-3zM231 89h1v1h-1zM287 65h1v3h-1zM286 66h3v1h-3z"/>
+  <path class="beacons" transform="translate(0 72) scale(1 .6)" fill="#c89af0" opacity=".5" d="M47 129h2v2h-2zM113 163h2v2h-2zM262 131h2v2h-2zM307 140h2v2h-2z"/>
+</svg>

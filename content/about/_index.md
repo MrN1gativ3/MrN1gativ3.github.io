@@ -1,16 +1,12 @@
 ---
 title: "About"
-description: "Who writes this, and where else to find me."
+role: "Linux reverse engineering"
+description: "I write about Linux reverse engineering and I’m interested in vulnerability research."
+bio: "Most of the posts here start with a question about Linux that I couldn’t find a clear answer to. This is where I keep the notes I wish I’d found."
 ---
 
-I keep ending up in the same situation: I need to understand something low-level properly, I go looking for the one clear write-up that explains it end to end, and it doesn't exist. So I figure it out the slow way, and then I write down what I wish I had found first.
+## What I do
 
-That's this site. It's the notebook, made public.
+Linux reverse engineering and exploitation are the main focus of this blog. I write about binaries, process behavior, and memory management. I’m also interested in vulnerability research.
 
-## Elsewhere
-
-- **[YouTube](https://www.youtube.com/@mrn1gativ3)**
-- **[Twitch](https://www.twitch.tv/n1gativ3)**
-- **[GitHub](https://github.com/MrN1gativ3)** — code and demos from the posts
-- **[X](https://x.com/MrN1gativ3)**
-- **[LinkedIn](https://www.linkedin.com/in/vikasmishra001/)**
+I work in detection engineering and analyze Linux malware. I’m interested in what shows up on a system when a program starts doing something unexpected. That’s also the idea behind some of the small projects I build around Linux monitoring.

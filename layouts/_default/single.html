@@ -43,19 +43,36 @@
           <span>{{ . }}</span>
         {{ end }}
       </div>
+      {{ with .Params.heapseriespart }}
+        {{ $part := . }}
+        <nav class="post-series" aria-label="Heap Exploitation series">
+          <strong>Heap Exploitation series</strong>
+          <ol>
+            {{ range sort (where site.RegularPages "Params.heapseriespart" "!=" nil) "Params.heapseriespart" }}
+              <li>
+                {{ if eq .Params.heapseriespart $part }}
+                  <span aria-current="page">Part {{ $part }}</span>
+                {{ else }}
+                  <a href="{{ .RelPermalink }}">{{ if eq .Params.heapseriespart 1 }}Start with Part 1{{ else }}Part {{ .Params.heapseriespart }}{{ end }}</a>
+                {{ end }}
+              </li>
+            {{ end }}
+          </ol>
+        </nav>
+      {{ end }}
     </header>
 
     {{ if $hasToc }}
       <div class="toc">
         <details{{ if $tocOpen }} open{{ end }}>
-          <summary><span class="details">Table of Contents</span></summary>
+          <summary>On this page</summary>
           <div class="inner">
             {{ $tocMarkup }}
           </div>
         </details>
       </div>
       <div class="post-index">
-        <p id="post-index-title">Table of contents</p>
+        <p id="post-index-title">On this page</p>
         {{ replace $tocMarkup `id="TableOfContents"` `aria-labelledby="post-index-title"` | safeHTML }}
       </div>
     {{ end }}

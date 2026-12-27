@@ -2,10 +2,12 @@
 title: "Heap Exploitation Part 2"
 date: 2024-08-16
 draft: false
+homeThumbnail: "heap-02.webp"
 description: "How glibc actually reaches each malloc and free path, and why request size, tcache state and arena state change the route."
 intro: "How glibc actually reaches each malloc and free path, and why request size, tcache state and arena state change the route."
 tags: ["heap-exploitation", "reversing", "glibc"]
 showtoc: true
+heapseriespart: 2
 ---
 ### Intro
 
