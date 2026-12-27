@@ -1,11 +1,9 @@
 {{ define "main" }}
   {{ $posts := where site.RegularPages "Section" "posts" }}
 
-  <header class="page-header">
+  <header class="section-card">
     <h1>{{ .Title }}</h1>
-    {{ with .Content }}
-      <div class="post-content">{{ . }}</div>
-    {{ end }}
+    {{ .Content }}
   </header>
 
   <div class="archive">

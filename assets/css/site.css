@@ -2229,7 +2229,6 @@ body.single::before {
 }
 
 .page-header,
-.archive-year,
 .toc,
 .labcard,
 .playlab-console,
@@ -2262,7 +2261,7 @@ body.single::before {
 }
 
 .home-profile,
-.about-hero,
+.section-card,
 .home-list-title,
 .home .entry-header,
 .post-title,
@@ -2272,7 +2271,7 @@ body.single::before {
 }
 
 .post-single .post-title,
-.about-hero h1 {
+.section-card h1 {
   margin: 0;
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 700;
@@ -2321,7 +2320,8 @@ body.single::before {
   text-transform: none;
 }
 
-.about-hero {
+.section-card {
+  margin-bottom: 1.25rem;
   padding: clamp(1.5rem, 5vw, 3rem) clamp(1.25rem, 5vw, 3rem);
   border: 1px solid var(--border);
   border-inline-start: 3px solid var(--signal);
@@ -2330,18 +2330,18 @@ body.single::before {
   color: var(--primary);
 }
 
-.about-hero h1 {
+.section-card h1 {
   font-size: clamp(2.25rem, 5.5vw, 3.5rem);
 }
 
-.about-hero p {
+.section-card p {
   margin: 1rem 0 0;
   color: var(--secondary);
   font-size: 1.05rem;
   line-height: 1.55;
 }
 
-.about-hero .about-role {
+.section-card .about-role {
   margin-top: 0.4rem;
   color: var(--signal);
   font-size: clamp(1rem, 2.5vw, 1.35rem);
@@ -2456,8 +2456,7 @@ body.single::before {
   font-weight: 500;
 }
 
-.entry-hint-parent a::before,
-.archive-link::before {
+.entry-hint-parent a::before {
   content: "> ";
   color: var(--signal);
 }
@@ -2965,15 +2964,55 @@ body.single::before {
 
 .archive-year {
   padding: 0.95rem 1rem;
+  border-radius: 0.5rem;
 }
 
 .archive-year-header {
-  font-size: 1rem;
-  font-weight: 600;
+  color: var(--h2-color);
+  font: 650 1.2rem/1.3 "Segoe UI", system-ui, sans-serif;
 }
 
 .archive-entry {
-  grid-template-columns: 70px 1fr;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.archive-entry + .archive-entry {
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+}
+
+.archive-link {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.archive-link:hover,
+.archive-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.tag-directory {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 0.65rem;
+}
+
+.tag-directory li a {
+  display: flex;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.45rem;
+  font: 600 0.95rem/1.35 "Segoe UI", system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.tag-count {
+  color: var(--secondary);
+  font: 400 0.8rem/1 "IBM Plex Mono", monospace;
 }
 
 .top-link {
