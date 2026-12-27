@@ -110,10 +110,11 @@
     </main>
 
     <footer class="footer">
+      {{ $plainFooter := or (eq .Section "archive") (eq .Kind "taxonomy") (eq .Kind "term") }}
       <div class="footer-inner">
-        <span>&copy; {{ now.Year }} <a href="{{ "/" | relURL }}">{{ site.Title }}</a></span>
+        <span>&copy; {{ now.Year }} {{ if $plainFooter }}{{ site.Title }}{{ else }}<a href="{{ "/" | relURL }}">{{ site.Title }}</a>{{ end }}</span>
         <span>{{ site.Params.footerText }}</span>
-        {{ if not .IsHome }}
+        {{ if not (or .IsHome $plainFooter) }}
           {{ partial "social-links.html" . }}
         {{ end }}
       </div>
